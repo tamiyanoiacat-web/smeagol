@@ -1,4 +1,4 @@
-name: Build Flutter Web
+name: Deploy to Vercel
 
 on:
   push:
@@ -6,24 +6,17 @@ on:
   workflow_dispatch:
 
 jobs:
-  build:
+  deploy:
     runs-on: ubuntu-latest
+    env:
+      VERCEL_ORG_ID: team_TfPQ4t2JAkEW0UOFLFQxlYrC
+      VERCEL_PROJECT_ID: prj_ixeCSyRVizsieKksTdHbBKDTfIs1
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Set up Flutter
-        uses: subosito/flutter-action@v2
-        with:
-          channel: 'stable'
-          cache: true
+      - name: Verify build/web exists
+        run: test -f build/web/index.html && echo "build/web verified!"
 
-      - name: Install dependencies
-        run: flutter pub get
-
-      - name: Build Web Release
-        run: flutter build web --release
-
-      - name: Verify build artifacts
-        run: |
-          test -f build/web/index.html && echo "Build succeeded!"
+      - name: Deploy to Vercel Production
+        run: npx --yes vercel deploy --prod --yes --token="${{ secrets.VERCEL_TOKEN }}"
