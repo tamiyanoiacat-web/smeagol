@@ -1,4 +1,4 @@
-name: Deploy to Vercel
+name: Build and Deploy to Vercel
 
 on:
   push:
@@ -15,8 +15,17 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Verify build/web exists
-        run: test -f build/web/index.html && echo "build/web verified!"
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: 'stable'
+          cache: true
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      - name: Build Web Release
+        run: flutter build web --release
 
       - name: Deploy to Vercel Production
         run: npx --yes vercel deploy --prod --yes --token="${{ secrets.VERCEL_TOKEN }}"

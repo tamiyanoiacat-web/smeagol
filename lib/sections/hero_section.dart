@@ -440,9 +440,11 @@ class _LeftContent extends StatelessWidget {
 
           // Emblem in the middle of the writing — centered & large
           Center(
-            child: SizedBox(
-              height: 280,
-              width: 280,
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(
+                maxWidth: 460,
+                maxHeight: 520,
+              ),
               child: Image.asset(
                 'assets/images/afr5.png',
                 fit: BoxFit.contain,
