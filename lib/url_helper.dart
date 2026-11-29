@@ -17,3 +17,17 @@ void openUrl(String url) {
     web.window.open(url, '_blank');
   }
 }
+
+void downloadUrl(String url, String filename) {
+  try {
+    final anchor = web.document.createElement('a') as web.HTMLAnchorElement;
+    anchor.href = url;
+    anchor.download = filename;
+    anchor.rel = 'noopener noreferrer';
+    web.document.body!.appendChild(anchor);
+    anchor.click();
+    web.document.body!.removeChild(anchor);
+  } catch (e) {
+    web.window.open(url, '_blank');
+  }
+}

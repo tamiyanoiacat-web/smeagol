@@ -579,33 +579,74 @@ class _MascotImage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ConstrainedBox(
-      constraints: const BoxConstraints(maxHeight: 560, maxWidth: 620),
-      child: Stack(
-        alignment: Alignment.center,
-        clipBehavior: Clip.none,
-        children: [
-          // Glow behind mascot
-          Container(
-            width: 420,
-            height: 420,
-            decoration: BoxDecoration(
-              shape: BoxShape.circle,
-              gradient: RadialGradient(
-                colors: [
-                  kPurple.withOpacity(0.18),
-                  Colors.transparent,
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        MouseRegion(
+          cursor: SystemMouseCursors.click,
+          child: GestureDetector(
+            onTap: () => downloadUrl('assets/assets/images/grumpolia.png', 'tamiyanoia-cat-coin.png'),
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxHeight: 560, maxWidth: 620),
+              child: Stack(
+                alignment: Alignment.center,
+                clipBehavior: Clip.none,
+                children: [
+                  // Glow behind mascot
+                  Container(
+                    width: 420,
+                    height: 420,
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      gradient: RadialGradient(
+                        colors: [
+                          kPurple.withOpacity(0.18),
+                          Colors.transparent,
+                        ],
+                      ),
+                    ),
+                  ),
+                  // Primary Mascot
+                  Image.asset(
+                    'assets/images/grumpolia.png',
+                    fit: BoxFit.contain,
+                  ),
                 ],
               ),
             ),
           ),
-          // Primary Mascot
-          Image.asset(
-            'assets/images/grumpolia.png',
-            fit: BoxFit.contain,
+        ),
+        const SizedBox(height: 12),
+        MouseRegion(
+          cursor: SystemMouseCursors.click,
+          child: GestureDetector(
+            onTap: () => downloadUrl('assets/assets/images/grumpolia.png', 'tamiyanoia-cat-coin.png'),
+            child: Container(
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 9),
+              decoration: BoxDecoration(
+                color: kPurpleSoft,
+                borderRadius: BorderRadius.circular(10),
+                border: Border.all(color: kPurple.withOpacity(0.35), width: 1),
+              ),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Icon(Icons.download_rounded, size: 16, color: kPurple),
+                  const SizedBox(width: 8),
+                  Text(
+                    'Download Coin PNG',
+                    style: GoogleFonts.inter(
+                      fontSize: 13,
+                      fontWeight: FontWeight.w600,
+                      color: kTextPrimary,
+                    ),
+                  ),
+                ],
+              ),
+            ),
           ),
-        ],
-      ),
+        ),
+      ],
     );
   }
 }
