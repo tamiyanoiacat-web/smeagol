@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:web/web.dart' as web;
 import '../url_helper.dart';
 import '../theme.dart';
 
@@ -582,38 +583,45 @@ class _MascotImage extends StatelessWidget {
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
-        MouseRegion(
-          cursor: SystemMouseCursors.click,
-          child: GestureDetector(
-            onTap: () => downloadUrl('assets/assets/images/grumpolia.png', 'tamiyanoia-cat-coin.png'),
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(maxHeight: 560, maxWidth: 620),
-              child: Stack(
-                alignment: Alignment.center,
-                clipBehavior: Clip.none,
-                children: [
-                  // Glow behind mascot
-                  Container(
-                    width: 420,
-                    height: 420,
-                    decoration: BoxDecoration(
-                      shape: BoxShape.circle,
-                      gradient: RadialGradient(
-                        colors: [
-                          kPurple.withOpacity(0.18),
-                          Colors.transparent,
-                        ],
-                      ),
-                    ),
+        ConstrainedBox(
+          constraints: const BoxConstraints(maxHeight: 520, maxWidth: 520),
+          child: Stack(
+            alignment: Alignment.center,
+            clipBehavior: Clip.none,
+            children: [
+              // Glow behind mascot
+              Container(
+                width: 420,
+                height: 420,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  gradient: RadialGradient(
+                    colors: [
+                      kPurple.withOpacity(0.18),
+                      Colors.transparent,
+                    ],
                   ),
-                  // Primary Mascot
-                  Image.asset(
-                    'assets/images/grumpolia.png',
-                    fit: BoxFit.contain,
-                  ),
-                ],
+                ),
               ),
-            ),
+              // Real HTML <img> so right-click / long-press "Save Image" works like Google Images
+              AspectRatio(
+                aspectRatio: 1,
+                child: HtmlElementView.fromTagName(
+                  tagName: 'img',
+                  onElementCreated: (Object element) {
+                    final img = element as web.HTMLImageElement;
+                    img.src = 'assets/assets/images/grumpolia.png';
+                    img.alt = 'TAMIYANOIA Cat Coin';
+                    img.style.width = '100%';
+                    img.style.height = '100%';
+                    img.style.objectFit = 'contain';
+                    img.style.display = 'block';
+                    img.style.setProperty('-webkit-touch-callout', 'default');
+                    img.style.setProperty('user-select', 'auto');
+                  },
+                ),
+              ),
+            ],
           ),
         ),
         const SizedBox(height: 12),

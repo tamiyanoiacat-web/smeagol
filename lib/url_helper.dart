@@ -1,3 +1,4 @@
+import 'dart:js_interop';
 import 'package:web/web.dart' as web;
 
 void openUrl(String url) {
@@ -18,16 +19,29 @@ void openUrl(String url) {
   }
 }
 
-void downloadUrl(String url, String filename) {
+Future<void> downloadUrl(String url, String filename) async {
   try {
+    final response = await web.window.fetch(url.toJS).toDart;
+    final blob = await response.blob().toDart;
+    final objectUrl = web.URL.createObjectURL(blob);
     final anchor = web.document.createElement('a') as web.HTMLAnchorElement;
-    anchor.href = url;
+    anchor.href = objectUrl;
     anchor.download = filename;
-    anchor.rel = 'noopener noreferrer';
     web.document.body!.appendChild(anchor);
     anchor.click();
     web.document.body!.removeChild(anchor);
+    web.URL.revokeObjectURL(objectUrl);
   } catch (e) {
-    web.window.open(url, '_blank');
+    try {
+      final anchor = web.document.createElement('a') as web.HTMLAnchorElement;
+      anchor.href = url;
+      anchor.download = filename;
+      anchor.rel = 'noopener noreferrer';
+      web.document.body!.appendChild(anchor);
+      anchor.click();
+      web.document.body!.removeChild(anchor);
+    } catch (_) {
+      web.window.open(url, '_blank');
+    }
   }
 }
